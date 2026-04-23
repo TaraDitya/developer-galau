@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head class="h-full">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>depeloper galau</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes shake {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        25% { transform: translateX(-10px) rotate(-2deg); }
+        50% { transform: translateX(10px) rotate(2deg); }
+        75% { transform: translateX(-5px) rotate(-1deg); }
+      }
+      .shake {
+        animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        transform: translate3d(0, 0, 0);
+      }
+      .no-click-zone {
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-700 flex justify-center items-center h-screen relative">
+    <div id="container" class="border-2 border-gray-600 bg-white p-8 rounded-xl shadow-2xl flex flex-col justify-center items-center relative" style="width: 420px; height: 520px;">
+      
+      <!-- GIF - PROTECTED -->
+      <div class="no-click-zone w-full flex flex-col items-center mb-6">
+        <div class="tenor-gif-embed w-48 h-48 mx-auto z-40" data-postid="9643910297423497990" data-share-method="host" data-aspect-ratio="0.901606">
+<div class="tenor-gif-embed" data-postid="20577895" data-share-method="host" data-aspect-ratio="0.80625" data-width="100%"><a href="https://tenor.com/view/sad4ever-gif-20577895">Sad4ever GIF</a>from <a href="https://tenor.com/search/sad4ever-gifs">Sad4ever GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>        </div>
+      </div>
+      
+      <!-- TEXT - PROTECTED -->
+      <div class="no-click-zone w-full flex flex-col items-center mb-12 z-40">
+        <h1 class="font-black text-slate-800 text-2xl mb-2 text-center">Developer sedang galau!!!</h1>
+        <h1 class="font-semibold text-slate-800 text-lg text-center text-gray-600">Ayoo bantu Developer agar tidak galau</h1>
+      </div>
+      
+      <!-- NOTIFIKASI - Z-INDEX TERTINGGI -->
+      <div id="notifikasi" class="hidden absolute bg-yellow-400 text-slate-800 px-6 py-3 rounded-xl shadow-xl font-bold text-sm z-[999] border-2 border-yellow-500 animate-bounce top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-[280px]"></div>
+      
+      <!-- BUTTON WRAPPER - PLAY AREA -->
+      <div id="tombolWrapper" class="flex justify-center items-center gap-8 w-full z-30 mt-auto pb-8">
+        <button id="tombolYa" onclick="yaDitekan()" class="bg-green-600 hover:bg-green-700 px-8 py-4 rounded-xl w-32 font-bold shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:scale-105 active:scale-95 border-2 border-green-500">YA</button>
+        
+        <button id="tombolTidak" onclick="tidakDiteken()" class="bg-red-600 hover:bg-red-700 px-8 py-4 rounded-xl w-32 font-bold shadow-xl hover:shadow-2xl transition-all duration-200 transform hover:scale-105 active:scale-95 border-2 border-red-500">TIDAK</button>
+      </div>
+    </div>
+    
+    <script>
+      let tombolTidak = document.getElementById("tombolTidak");
+      let container = document.getElementById("container");
+      
+      let listKalimat = [
+        "Coba lagi", 
+        "KLIK LAGI", 
+        "DIH LU GAK MAU BANTUIN GW?", 
+        "BANG UDAH BANG", 
+        "KLIK IYAAAA", 
+        "KABOOR"
+      ];
+
+      // SAFE AREA YANG LEBIH AKURAT (dari padding top 8*16=128px)
+      const SAFE_AREA = {
+        minY: 320,  // Aman banget dari text
+        maxY: 450,  // Space buat tombol di bawah
+        maxX: 320   // Lebar aman
+      };
+      
+      function tampilkanNotifikasi() {
+        let notifikasi = document.getElementById("notifikasi");
+        let randomKalimat = listKalimat[Math.floor(Math.random() * listKalimat.length)];
+        notifikasi.innerHTML = randomKalimat;
+        notifikasi.classList.remove("hidden");
+        notifikasi.classList.add("animate-bounce");
+        
+        setTimeout(() => {
+          notifikasi.classList.add("animate-pulse");
+          notifikasi.classList.remove("animate-bounce");
+          setTimeout(() => {
+            notifikasi.classList.remove("animate-pulse");
+            notifikasi.classList.add("hidden");
+          }, 300);
+        }, 2000);
+      }
+      
+      function resetPosisi() {
+        tombolTidak.style.position = "static"; // Bukan relative, biar flex work
+        tombolTidak.style.left = "";
+        tombolTidak.style.top = "";
+        tombolTidak.style.zIndex = "";
+        tombolTidak.innerHTML = "TIDAK";
+        tombolTidak.classList.remove("shake");
+      }
+      
+      function yaDitekan() {
+        alert("LU PIKIR DENGAN NGEKLIK TOMBOL YA GW JADI GAK GALAU GITU?!!!");
+      }
+      
+      function tidakDiteken() {
+        tombolTidak.classList.add("shake");
+        tampilkanNotifikasi();
+        
+        setTimeout(() => {
+          // POSISI SUPER AMAN
+          let randomX = 30 + Math.floor(Math.random() * (SAFE_AREA.maxX - 120));
+          let randomY = SAFE_AREA.minY + Math.floor(Math.random() * (SAFE_AREA.maxY - SAFE_AREA.minY - 90));
+          
+          tombolTidak.style.position = "absolute";
+          tombolTidak.style.left = randomX + "px";
+          tombolTidak.style.top = randomY + "px";
+          tombolTidak.style.zIndex = "100";
+          tombolTidak.style.transition = "all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
+          
+          setTimeout(() => {
+            tombolTidak.classList.remove("shake");
+            tombolTidak.style.transition = "all 0.2s ease";
+          }, 700);
+        }, 250);
+      }
+      
+      window.addEventListener('load', () => {
+        setTimeout(resetPosisi, 800);
+      });
+      
+      window.addEventListener('resize', () => {
+        setTimeout(resetPosisi, 100);
+      });
+    </script>
+  </body>
+</html>
